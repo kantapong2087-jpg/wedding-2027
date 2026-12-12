@@ -6,7 +6,7 @@
   <title>นับถอยหลังวันแต่งงาน คุณเก็ต & คุณอันอัน</title>
   <style>
     :root {
-      --bg-page: #F6EFEA;
+      --bg-page: #FAF6F2;
       --primary: #8B3A42;
       --rose: #D8A3A8;
       --gold: #C59B5F;
@@ -24,31 +24,30 @@
 
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       font-family: var(--font-sans);
       background: var(--bg-page);
       color: var(--text);
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
+    /* Pin to top with zero blank top margin so AnyWidget frames it cleanly */
     .stage {
       width: 100%;
-      height: 100%;
+      padding: 0;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 12px;
+      align-items: flex-start;
     }
 
     .widget-card {
       position: relative;
       width: 100%;
-      max-width: 760px;
-      min-height: 190px;
-      border-radius: 26px;
+      max-width: 720px;
+      min-height: 175px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1.5px solid var(--border);
-      box-shadow: 0 12px 32px rgba(139, 58, 66, 0.12);
       background: #F4ECE4;
       display: flex;
       align-items: center;
@@ -68,83 +67,87 @@
       inset: 0;
       background: linear-gradient(
         100deg,
-        rgba(252, 246, 243, 0.70) 0%,
-        rgba(252, 246, 243, 0.89) 46%,
+        rgba(252, 246, 243, 0.72) 0%,
+        rgba(252, 246, 243, 0.90) 48%,
         rgba(252, 246, 243, 0.96) 100%
       );
     }
 
+    /* Always keep horizontal 2-column layout so it fits Samsung 4x2 widget cleanly */
     .widget-inner {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: clamp(16px, 3.2vw, 28px);
+      padding: clamp(12px, 3vw, 22px) clamp(12px, 3.2vw, 24px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: clamp(10px, 2.5vw, 18px);
+      flex-wrap: nowrap;
     }
 
     .left-col {
       flex: 1;
-      min-width: 210px;
+      min-width: 0;
     }
 
     .pill-top {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.85);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid #E8D2D4;
       color: var(--primary);
-      font-size: clamp(0.7rem, 1.8vw, 0.82rem);
+      font-size: clamp(0.64rem, 2.3vw, 0.78rem);
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      white-space: nowrap;
     }
 
     .couple-title {
-      font-size: clamp(1.2rem, 3.6vw, 1.85rem);
+      font-size: clamp(1.02rem, 4.1vw, 1.65rem);
       font-weight: 800;
       color: var(--text);
-      line-height: 1.25;
+      line-height: 1.22;
       margin-bottom: 4px;
     }
 
     .couple-sub {
-      font-size: clamp(0.78rem, 2vw, 0.92rem);
+      font-size: clamp(0.68rem, 2.5vw, 0.86rem);
       color: var(--text-muted);
-      margin-bottom: 10px;
+      line-height: 1.35;
+      margin-bottom: 8px;
     }
 
     .tag-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.86);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid #E5D4C8;
       color: var(--text);
-      font-size: clamp(0.68rem, 1.7vw, 0.78rem);
+      font-size: clamp(0.62rem, 2.1vw, 0.74rem);
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       display: inline-block;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.14);
     }
 
     .right-col {
@@ -152,44 +155,51 @@
     }
 
     .countdown-card {
-      background: rgba(255, 255, 255, 0.93);
+      background: rgba(255, 255, 255, 0.94);
       border: 1.5px solid #E8D5D7;
-      border-radius: 20px;
-      padding: 14px 20px;
+      border-radius: 16px;
+      padding: clamp(10px, 2.6vw, 15px) clamp(11px, 3vw, 18px);
       text-align: center;
-      min-width: 195px;
-      box-shadow: 0 6px 18px rgba(139, 58, 66, 0.08);
+      min-width: clamp(112px, 31vw, 178px);
+      box-shadow: 0 5px 14px rgba(139, 58, 66, 0.09);
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
       user-select: none;
     }
 
-    .countdown-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(139, 58, 66, 0.14);
-    }
-
     .countdown-days {
-      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      font-size: clamp(1.18rem, 4.8vw, 1.9rem);
       font-weight: 800;
       color: var(--primary);
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .countdown-date {
-      font-size: clamp(0.74rem, 1.8vw, 0.84rem);
+      font-size: clamp(0.64rem, 2.2vw, 0.82rem);
       color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 3px;
+      font-weight: 700;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .countdown-time-note {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FAF0F2;
+      color: var(--primary);
+      font-size: clamp(0.6rem, 2vw, 0.72rem);
+      font-weight: 700;
     }
 
     .live-clock {
-      margin-top: 10px;
-      padding-top: 9px;
+      margin-top: 7px;
+      padding-top: 6px;
       border-top: 1px dashed #E5D4C8;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 4px;
     }
 
     .live-clock.hidden {
@@ -198,47 +208,22 @@
 
     .time-unit {
       background: #FAF3F4;
-      border-radius: 10px;
-      padding: 5px 6px;
+      border-radius: 7px;
+      padding: 3px 2px;
     }
 
     .time-val {
-      font-size: 0.95rem;
+      font-size: clamp(0.72rem, 2.4vw, 0.88rem);
       font-weight: 800;
       color: var(--primary);
-      line-height: 1.15;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
 
     .time-lbl {
-      font-size: 0.66rem;
+      font-size: clamp(0.55rem, 1.7vw, 0.64rem);
       color: var(--text-muted);
       font-weight: 600;
-    }
-
-    .mode-hint {
-      font-size: 0.66rem;
-      color: #9A8783;
-      margin-top: 7px;
-    }
-
-    /* Compact Samsung Widget sizing */
-    @media (max-width: 520px) {
-      .stage {
-        padding: 6px;
-      }
-      .widget-inner {
-        padding: 14px 16px;
-        gap: 12px;
-      }
-      .right-col {
-        width: 100%;
-      }
-      .countdown-card {
-        width: 100%;
-        min-width: 0;
-        padding: 12px 14px;
-      }
     }
   </style>
 </head>
@@ -251,20 +236,20 @@
       <div class="widget-inner">
         <div class="left-col">
           <div class="pill-top">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            นับถอยหลังวันสำคัญของเรา
+            นับถอยหลังวันสำคัญ
           </div>
-          <h1 class="couple-title">งานแต่งงานของคุณเก็ต &amp; คุณอันอัน</h1>
-          <p class="couple-sub">พิธีล้านนา / ท้องถิ่น • งานเช้า เลี้ยงเที่ยง • สวน / กลาสเฮาส์</p>
+          <h1 class="couple-title">คุณเก็ต &amp; คุณอันอัน</h1>
+          <p class="couple-sub">พิธีล้านนา • งานเช้า เลี้ยงเที่ยง<br>สวน / กลาสเฮาส์</p>
           <div class="tag-row">
             <span class="tag">แขก 300 คน</span>
             <span class="tag">
               <span class="dot" style="background:#F9E6E8;"></span>
               <span class="dot" style="background:#D8A3A8;"></span>
               <span class="dot" style="background:#8B3A42;"></span>
-              ชมพูโรสโกลด์-เบอร์กันดี
+              โรสโกลด์
             </span>
           </div>
         </div>
@@ -272,9 +257,10 @@
         <div class="right-col">
           <button type="button" class="countdown-card" id="countdownToggle" title="แตะเพื่อสลับแสดงเวลาละเอียด">
             <div class="countdown-days" id="daysDisplay">อีก -- วัน</div>
-            <div class="countdown-date">วันศุกร์ที่ 3 พฤศจิกายน 2571</div>
+            <div class="countdown-date">ศุกร์ 3 พ.ย. 2571</div>
+            <div class="countdown-time-note" id="hoursNote">อีก -- ชม.</div>
 
-            <div class="live-clock" id="liveClock">
+            <div class="live-clock hidden" id="liveClock">
               <div class="time-unit">
                 <div class="time-val" id="hoursVal">00</div>
                 <div class="time-lbl">ชม.</div>
@@ -288,8 +274,6 @@
                 <div class="time-lbl">วินาที</div>
               </div>
             </div>
-
-            <div class="mode-hint" id="modeHint">แตะเพื่อซ่อน/แสดงวินาที</div>
           </button>
         </div>
       </div>
@@ -300,24 +284,24 @@
     (function () {
       'use strict';
 
-      // วันศุกร์ที่ 3 พฤศจิกายน 2571 (2028-11-03 เวลา 09:00 น. ตามเวลาไทย +07:00)
+      // วันศุกร์ที่ 3 พฤศจิกายน 2571 เวลา 09:00 น. (+07:00)
       var TARGET_TIME = new Date('2028-11-03T09:00:00+07:00').getTime();
-      var PREF_KEY = 'ket_unan_widget_show_clock_v1';
+      var PREF_KEY = 'ket_unan_widget_show_clock_v2';
 
-      var showClock = true;
+      var showClock = false;
       try {
         var saved = localStorage.getItem(PREF_KEY);
-        if (saved === '0') showClock = false;
+        if (saved === '1') showClock = true;
       } catch (e) {
         // Ignore storage errors
       }
 
       var daysEl = document.getElementById('daysDisplay');
+      var hoursNoteEl = document.getElementById('hoursNote');
       var hoursEl = document.getElementById('hoursVal');
       var minsEl = document.getElementById('minsVal');
       var secsEl = document.getElementById('secsVal');
       var clockEl = document.getElementById('liveClock');
-      var hintEl = document.getElementById('modeHint');
       var toggleBtn = document.getElementById('countdownToggle');
 
       function pad(n) {
@@ -326,7 +310,7 @@
 
       function applyClockVisibility() {
         clockEl.classList.toggle('hidden', !showClock);
-        hintEl.textContent = showClock ? 'แตะเพื่อแสดงเฉพาะจำนวนวัน' : 'แตะเพื่อแสดง ชม./นาที/วินาที';
+        hoursNoteEl.style.display = showClock ? 'none' : 'inline-block';
       }
 
       function updateCountdown() {
@@ -334,7 +318,8 @@
         var diff = TARGET_TIME - now;
 
         if (diff <= 0) {
-          daysEl.textContent = 'วันนี้วันแต่งงาน!';
+          daysEl.textContent = 'วันนี้วันงาน!';
+          hoursNoteEl.textContent = 'ยินดีด้วยครับ';
           hoursEl.textContent = '00';
           minsEl.textContent = '00';
           secsEl.textContent = '00';
@@ -348,6 +333,7 @@
         var secs = totalSeconds % 60;
 
         daysEl.textContent = 'อีก ' + days.toLocaleString('th-TH') + ' วัน';
+        hoursNoteEl.textContent = 'อีก ' + hours + ' ชม. ' + mins + ' น.';
         hoursEl.textContent = pad(hours);
         minsEl.textContent = pad(mins);
         secsEl.textContent = pad(secs);
